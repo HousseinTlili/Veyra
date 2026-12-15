@@ -36,9 +36,10 @@ A Windows 11 desktop user who works with many kinds of files, values speed and a
 
 - Navigate drives, folders, and recent locations quickly.
 - Work across tabs and two locations.
+- Search the current folder and user-selected indexed locations; narrow results by type, size, and modified date.
 - Browse large directories without freezing the interface.
 - Search by name and path, then narrow by filters.
-- Preview common files without launching separate applications.
+- Preview plain text, PNG, and JPG files without launching separate applications.
 - Copy, move, rename, and delete with clear progress and conflict handling.
 - Inspect file metadata and storage usage.
 - Later: convert formats locally, use encrypted vaults, and find or understand files with optional on-device AI.
@@ -58,5 +59,7 @@ Keep platform-specific filesystem and shell behavior behind adapters. Linux supp
 ## 7. Scope discipline
 
 The first release prioritizes reliable everyday file management. Broad format conversion, encrypted vaults, storage analysis, cloud integration, and AI are later capabilities.
+
+MVP includes tabs and split panes, user-selected location indexing, metadata filters, and read-only plain text/PNG/JPG previews. The UI supports English, French, and Arabic. Keyboard operation, visible focus, contrast, and text scaling are required; screen-reader support is deferred.
 
 Veyra must remain useful without AI. AI must be optional and must never bypass normal permission, operation, or confirmation rules.

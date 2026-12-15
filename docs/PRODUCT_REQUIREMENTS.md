@@ -24,8 +24,9 @@ A requirement is not complete until its acceptance criteria are satisfied and re
 | NAV-004 | P0 | Sort folder contents | User can sort by at least name, type, size, and modified time where available |
 | NAV-005 | P0 | Support multi-selection | Mouse and keyboard selection work predictably |
 | NAV-006 | P0 | Support tabs | User can open and switch between multiple locations without losing each tab's navigation context |
-| NAV-007 | P1 | Support split-pane workflow | User can inspect two locations simultaneously and understand the active pane |
+| NAV-007 | P0 | Support split-pane workflow | User can inspect two locations simultaneously and understand the active pane |
 | NAV-008 | P0 | Display path/breadcrumb context | User can identify current location and navigate to parent segments |
+| NAV-009 | P0 | Support gallery and zoom | User can switch between details and gallery layouts, resize gallery tiles, and see bounded lazy-loaded image thumbnails |
 
 ### File operations
 
@@ -47,8 +48,8 @@ A requirement is not complete until its acceptance criteria are satisfied and re
 | ID | Priority | Requirement | Acceptance criteria |
 |---|---|---|---|
 | SEA-001 | P0 | Search names in current folder | Search returns matching entries and remains responsive on the agreed test folder |
-| SEA-002 | P1 | Search selected locations | User can explicitly choose indexed scopes |
-| SEA-003 | P1 | Filter by metadata | Supported filters include extension/type, size, and modified time |
+| SEA-002 | P0 | Search selected locations | User can explicitly choose locations to index and search; exact defaults and exclusions remain open |
+| SEA-003 | P0 | Filter by metadata | Supported filters include type, size, and modified date |
 | SEA-004 | P1 | Exclude locations from indexing | Exclusions persist and are honored by indexing and search |
 | SEA-005 | P1 | Pause/resume indexing | User can control background indexing |
 | SEA-006 | P2 | Optional content search | Only supported content types and explicitly selected locations are scanned |
@@ -58,8 +59,8 @@ A requirement is not complete until its acceptance criteria are satisfied and re
 
 | ID | Priority | Requirement | Acceptance criteria |
 |---|---|---|---|
-| PRE-001 | P0/P1 | Preview a limited set of common file types | Supported types are explicitly documented; malformed input cannot crash the whole app |
-| PRE-002 | P1 | Show basic file properties | Properties include available metadata and meaningful error states |
+| PRE-001 | P0 | Preview plain text, PNG, and JPG files | Preview is read-only; malformed input cannot crash the app or alter the original |
+| PRE-002 | P0 | Show basic file properties | Properties include available metadata and meaningful error states |
 | SET-001 | P0 | Remember user preferences | Safe preferences persist across restart |
 | SET-002 | P0 | Configure indexing exclusions | User can review and change excluded locations |
 
@@ -73,7 +74,8 @@ A requirement is not complete until its acceptance criteria are satisfied and re
 | NFR-004 | P0 | Error transparency | Errors are visible and do not become silent success |
 | NFR-005 | P0 | Testability | Core filesystem logic can be tested using disposable fixtures |
 | NFR-006 | P0 | Maintainable boundaries | UI, operation engine, indexing, and platform adapters remain separated |
-| NFR-007 | P1 | Accessibility | Keyboard focus, contrast, text scaling, and semantic controls are tested |
+| NFR-007 | P0 | Accessibility baseline | Keyboard use, visible focus, contrast, and text scaling are supported; screen-reader support is deferred |
+| NFR-011 | P0 | Localized UI | MVP UI supports English, French, and Arabic, including right-to-left layout for Arabic |
 | NFR-008 | P1 | Large-directory behavior | Performance is measured on agreed representative datasets |
 | NFR-009 | P1 | Privacy-conscious diagnostics | Logs avoid file contents and minimize sensitive path data |
 | NFR-010 | Later | Linux support | Platform-specific test suite passes before Linux is declared supported |
@@ -91,10 +93,7 @@ A requirement is not complete until its acceptance criteria are satisfied and re
 
 ## 5. Open product decisions
 
-- [ ] Final MVP preview formats.
-- [ ] Whether split panes are P0 or P1.
 - [ ] Default indexing scope and exclusions.
 - [ ] Exact Recycle Bin integration and unsupported-platform behavior.
 - [ ] Operation conflict policy details.
-- [ ] Accessibility and localization scope for the first release.
 - [ ] First-release performance budgets after baseline measurements.

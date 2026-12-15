@@ -29,10 +29,14 @@ This pack is intentionally a **planning baseline**, not a claim that every archi
 | `docs/UX_DIRECTION.md` | Experience principles and initial interaction model |
 | `docs/ARCHITECTURE.md` | Proposed system boundaries and candidate technology direction |
 | `docs/FILE_OPERATIONS_SAFETY.md` | Copy/move/delete semantics, operation states, and recovery expectations |
+| `docs/FILE_COPY_PASTE_POLICY.md` | Owner-approved Veyra-only file and directory copy/paste policy |
+| `docs/FILE_OPERATIONS_SAFETY_POLICY.md` | Owner-approved detailed cross-volume copy/move policy (Version 7.1) |
+| `docs/INTERRUPTION_JOURNAL_POLICY.md` | Owner-approved journal and interruption-recovery policy (Version 2.3); storage-engine choice pending prototype |
 | `docs/SEARCH_AND_INDEXING.md` | Search levels, indexing policy, and platform considerations |
 | `docs/SECURITY_AND_PRIVACY.md` | Threat areas, privacy defaults, vault and AI guardrails |
 | `docs/PERFORMANCE_AND_TESTING.md` | Benchmark workloads, metrics, test strategy, and release gates |
-| `docs/ROADMAP.md` | Phases, exit criteria, and immediate next steps |
+| `docs/BENCHMARKS.md` | Measured release-mode 10k/100k synthetic benchmark baseline & hot-path improvements |
+| `docs/ROADMAP.md` | Phases, exit criteria, and current status |
 | `docs/IMPLEMENTATION_TASK_TEMPLATE.md` | Template for giving Antigravity a reviewable task |
 | `docs/adr/0001-technology-selection.md` | Records the current stack decision as provisional and unresolved |
 
@@ -51,7 +55,7 @@ This pack is intentionally a **planning baseline**, not a claim that every archi
 - ChatGPT is used for planning, architecture reasoning, and review.
 - Google Antigravity is the primary implementation agent.
 - Git is used for source control and review.
-- Rust + Tauri 2 + React/TypeScript is a candidate stack, **not yet approved**.
+- Tauri 2 + React/TypeScript + Rust was selected by the project owner in ADR-0001 on 2026-11-13. Issue #10's focused prototype validated the stack for large-directory interaction; exploratory measurements are recorded in `.scratch/spike/` and are not acceptance budgets.
 
 ## Before writing application code
 

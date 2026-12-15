@@ -2,18 +2,18 @@
 
 ## 1. Status
 
-This is a **proposed architecture**. Do not treat the framework or module structure as final until the technical spike is complete and ADR-0001 is approved.
+The project owner selected Tauri 2 + React/TypeScript + Rust in ADR-0001. The high-level stack is approved; detailed module boundaries and performance budgets remain subject to the focused prototypes and subsequent owner review.
 
-## 2. Candidate technology direction
+## 2. Selected technology direction
 
-| Layer | Candidate | Status |
+| Layer | Selected direction | Status |
 |---|---|---|
-| Desktop shell | Tauri 2 | Candidate |
-| Frontend | React + TypeScript | Candidate |
-| Core services | Rust | Candidate |
-| UI/backend boundary | Tauri commands and events | Candidate |
+| Desktop shell | Tauri 2 | Owner selected; Issue #10 prototype validation completed |
+| Frontend | React + TypeScript | Owner selected; Issue #10 prototype validation completed |
+| Core services | Rust | Owner selected |
+| UI/backend boundary | Tauri commands and events | Selected direction; exact contracts remain open |
 | Local metadata/index | SQLite | Candidate |
-| Alternative worth evaluating | GPUI | Evaluate only if useful evidence justifies it |
+| Alternative | GPUI | Not selected; reconsider only if selected-stack prototype reveals a material capability gap |
 
 ## 3. Required system boundaries
 
@@ -27,6 +27,8 @@ Owns presentation and interaction state:
 - Progress, errors, and confirmations.
 
 The frontend must not independently manipulate the filesystem.
+
+Opening a selected file with its OS-assigned application is an explicit user action through Tauri's Opener plugin. The Opener capability is scoped to filesystem paths because Veyra can browse user-selected locations on any mounted volume; UI code must call it only from an explicit Open action, never for file content, previews, or navigation.
 
 ### Backend/core
 
@@ -97,15 +99,10 @@ veyra/
 - Do not hold unbounded directory listings or search results in memory.
 - Make background work bounded, cancellable, and observable.
 
-## 7. Technical spike before architecture lock
+## 7. Focused prototype validation after stack selection
 
-The spike must:
-1. Build a minimal desktop window using each candidate worth comparing.
-2. Enumerate a representative directory asynchronously.
-3. Render the first entries incrementally.
-4. Support basic navigation and selection.
-5. Measure startup, first-visible time, enumeration, scroll responsiveness, and memory.
-6. Record development, packaging, accessibility, and platform integration trade-offs.
-7. Produce a written recommendation and update ADR-0001.
+Issue #10's selected-stack prototype is complete. It exercised dual-pane interaction, large synthetic directories, virtualization, filtering, keyboard navigation, RTL layout, error reporting, and chunked Tauri Channel delivery. The follow-up evidence supports Tauri as viable for the tested Windows 11 workloads; it is not a comparative framework benchmark and does not set performance budgets. See `.scratch/spike/TAURI_REACT_CHUNKED_AUDIT_REPORT.md`.
+
+The prototype measured first-batch render ticks at 33.8 ms median for 50,000 entries per pane and 43.5 ms median for 75,000 entries per pane with 200-item initial batches. These are exploratory measurements from three runs per condition on one Windows 11 Insider workstation. They do not guarantee physical presentation timing or performance on other hardware. Use incremental/chunked delivery and virtualization for large listings; measure the actual end-to-end behavior in production implementation.
 
 Do not implement vaults, broad conversion, cloud integrations, or AI during this spike.

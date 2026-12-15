@@ -138,3 +138,13 @@ Follow `docs/AGENT_SKILLS_AND_WORKFLOW.md` for the Veyra workflow.
 - Use `diagnosing-bugs`, `handoff`, and `retro` when their situations arise.
 - Do not assume the `npx skills` installer has a named Antigravity target. Use Antigravity's documented `.agents/skills/` workspace location and verify skill discovery.
 - Veyra-specific safety rules always take precedence. Obtain owner approval before destructive actions, architecture changes, dependency additions, system-wide commands, or commits.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs use GitHub Issues in `HousseinTlili/Veyra`; use the local `gh` CLI and connected GitHub integration where available. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context; use root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
